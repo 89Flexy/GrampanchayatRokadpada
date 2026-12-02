@@ -27,7 +27,7 @@ html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font-
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:30px;font-size:14px;font-weight:700;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--green);color:#fff;box-shadow:0 6px 16px #14583d22}.btn-outline{border:1.5px solid #28724c;color:var(--green);background:#ffffffc9}
 .trust-note{display:none}
-.hero-visual{height:255px;position:relative;overflow:hidden;background:#d9e9d6 url("assets/rokadpada-village-hero.jpg") center 52%/cover no-repeat;border-radius:0}
+.hero-visual{height:255px;position:relative;overflow:hidden;background:#d9e9d6 url("rokadpada-village-hero.jpg") center 52%/cover no-repeat;border-radius:0}
 .hero-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f3f9f4 0%,#f3f9f4b0 5%,transparent 34%,transparent 100%)}
 .image-overlay{display:none}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);margin:9px auto 0;position:relative;z-index:2;background:#fff;border:1px solid #e4ebe6;border-radius:13px;box-shadow:0 2px 5px #18332818;padding:10px 12px}
