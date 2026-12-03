@@ -26,3 +26,32 @@ document.querySelectorAll(".main-nav a").forEach((link) => {
     menuButton?.setAttribute("aria-expanded", "false");
   });
 });
+(function(){
+  const slides = document.querySelectorAll(".hero-visual .slide");
+  const dotsBox = document.querySelector(".slider-dots");
+  if (slides.length < 2 || !dotsBox) return;
+
+  let index = 0, timer;
+  const dots = [...slides].map((_, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", "Slide " + (i + 1));
+    b.addEventListener("click", () => { show(i); restart(); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+
+  function show(i){
+    slides[index].classList.remove("active");
+    dots[index].classList.remove("active");
+    index = (i + slides.length) % slides.length;
+    slides[index].classList.add("active");
+    dots[index].classList.add("active");
+  }
+  function restart(){
+    clearInterval(timer);
+    timer = setInterval(() => show(index + 1), 5000);
+  }
+
+  dots[0].classList.add("active");
+  restart();
+})();
