@@ -252,7 +252,16 @@ html[lang="en"] .notice-list:after{content:"View all →"}
   background: white;
   color: #172b21;
 }
+.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt{display:none!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
 
+/* About aur Development sections wapas dikhane ke liye */
+.split-section{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.village-photo{min-height:220px;border-radius:14px;background:#e8f5e9;display:grid;place-items:center;font-size:40px;text-align:center}
+.feature-card{border:1px solid var(--line);border-radius:14px;padding:16px}
+@media(max-width:760px){.split-section,.feature-grid{grid-template-columns:1fr}}
 /* Mobile responsive */
 
 @media(max-width:760px) {
