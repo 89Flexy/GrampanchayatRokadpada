@@ -6,7 +6,8 @@
   .language-switch{order:2}
   .lang{padding:6px 10px;font-size:11px}
   .menu-toggle{order:3;margin-left:0}
-
+.goog-te-banner-frame, .skiptranslate iframe{display:none!important}
+body{top:0!important}
   .main-nav{order:4;flex-basis:100%;flex:0 0 100%;gap:0;padding:6px 0 12px;justify-content:flex-start}
   .main-nav a{
     display:block;
