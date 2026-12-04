@@ -107,7 +107,7 @@ function setLang(lang) {
 
   function route() {
     const hash = location.hash;
-    const isTax = hash === "#kar-bhara";
+    const isTax = hash === "#Paytax";
     tax.hidden = !isTax;
     home.hidden = isTax;
     if (isTax) {
