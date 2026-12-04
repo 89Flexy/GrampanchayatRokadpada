@@ -99,3 +99,29 @@ function setLang(lang) {
     btn.textContent = open ? "कमी फोटो पहा ↑" : "अधिक फोटो पहा ↓";
   });
 })();
+/* SINGLE PAGE VIEW SWITCH */
+(function () {
+  const home = document.getElementById("homeView");
+  const tax = document.getElementById("taxView");
+  if (!home || !tax) return;
+
+  function route() {
+    const hash = location.hash;
+    const isTax = hash === "#kar-bhara";
+    tax.hidden = !isTax;
+    home.hidden = isTax;
+    if (isTax) {
+      window.scrollTo(0, 0);
+    } else if (hash) {
+      try {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView();
+      } catch (e) {}
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
