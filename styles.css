@@ -118,10 +118,13 @@ html[lang="en"] .notice-list:after{content:"View all →"}
 .map-card iframe{border:0;width:100%;flex:1;min-height:220px;display:block}
 
 /* GALLERY */
-/* GALLERY */
-.gallery-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
-.gallery-grid img{width:100%;height:110px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#e8f5e9;transition:.22s}
-.gallery-grid img:hover{transform:scale(1.05);box-shadow:0 6px 14px #173d2b1f}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.gallery-grid img{width:100%;height:260px;object-fit:cover;border-radius:12px;border:1px solid #e3eae5;box-shadow:0 2px 5px #173d2b12;background:#e8f5e9}
+.gallery-grid img.extra{display:none}
+.gallery-grid.show-all img.extra{display:block}
+.gallery-more{text-align:center;margin-top:16px}
+.gallery-more button{border:0;background:var(--green);color:#fff;padding:9px 22px;border-radius:30px;font:700 14px inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px #14583d22}
+
 /* ABOUT + DEVELOPMENT */
 .split-section{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .village-photo{min-height:220px;border-radius:14px;background:#e8f5e9;display:grid;place-items:center;font-size:40px;text-align:center}
@@ -150,7 +153,6 @@ html[lang="en"] .notice-list:after{content:"View all →"}
   .main-nav a{font-size:12px;padding:8px 7px}
   .service-grid{grid-template-columns:repeat(3,1fr)}
   .official-grid{grid-template-columns:repeat(4,1fr)}
-  .gallery-grid{grid-template-columns:repeat(4,1fr)}
 }
 
 @media(max-width:760px){
@@ -184,8 +186,8 @@ html[lang="en"] .notice-list:after{content:"View all →"}
   .notice-layout{grid-template-columns:1fr}
   .notice-list:before{font-size:14px}
   .map-card{min-height:280px}
-.gallery-grid{grid-template-columns:repeat(3,1fr);gap:6px}
-.gallery-grid img{height:80px}
+  .gallery-grid{gap:8px}
+  .gallery-grid img{height:150px}
   .split-section,.feature-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr;gap:18px}
   .footer-brand{grid-column:1/-1;border:0}
