@@ -106,3 +106,10 @@ document.addEventListener("DOMContentLoaded", () => {
   startSlider();
 
 });
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'mr',
+    includedLanguages: 'mr,en,hi',
+    autoDisplay: false
+  }, 'google_translate_element');
+}
