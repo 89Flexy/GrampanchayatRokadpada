@@ -3,23 +3,8 @@
   .brand{order:1;flex:1;min-width:0;gap:8px}
   .brand strong{font-size:15px;white-space:normal;line-height:1.25}
   .brand small{font-size:9px}
-.language-switch select {
-  padding: 9px 14px;
-  border: 1px solid #dce9e1;
-  border-radius: 25px;
-  background: #075333;
-  color: white;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  outline: none;
-}
-
-.language-switch select option {
-  background: white;
-  color: #172b21;
-}
+  .language-switch{order:2}
+  .lang{padding:6px 10px;font-size:11px}
   .menu-toggle{order:3;margin-left:0}
 
   .main-nav{order:4;flex-basis:100%;flex:0 0 100%;gap:0;padding:6px 0 12px;justify-content:flex-start}
@@ -248,6 +233,23 @@ html[lang="en"] .notice-list:after{content:"View all →"}
 .slider-dots button.active {
   width: 25px;
   background: #ffffff;
+}
+.language-switch select {
+  padding: 9px 14px;
+  border: 1px solid #dce9e1;
+  border-radius: 25px;
+  background: #075333;
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+.language-switch select option {
+  background: white;
+  color: #172b21;
 }
 
 /* Mobile responsive */
