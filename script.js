@@ -89,3 +89,14 @@ function setLang(lang) {
   if (m) sel.value = m[1];
   sel.addEventListener("change", (e) => setLang(e.target.value));
 })();
+/* GALLERY VIEW MORE */
+(function () {
+  const btn = document.getElementById("galleryMore");
+  const grid = document.querySelector(".gallery-grid");
+  if (!btn || !grid) return;
+  if (!grid.querySelector(".extra")) { btn.parentElement.style.display = "none"; return; }
+  btn.addEventListener("click", () => {
+    const open = grid.classList.toggle("show-all");
+    btn.textContent = open ? "कमी फोटो पहा ↑" : "अधिक फोटो पहा ↓";
+  });
+})();
