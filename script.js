@@ -106,11 +106,31 @@ document.addEventListener("DOMContentLoaded", () => {
   startSlider();
 
 });
-function setLang(lang){
-  const combo = document.querySelector('.goog-te-combo');
-  if(!combo){ return setTimeout(()=>setLang(lang),300); }
-  combo.value = (lang === 'mr') ? '' : lang;
-  combo.dispatchEvent(new Event('change'));
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement(
+    {pageLanguage:'mr', includedLanguages:'mr,en,hi', autoDisplay:false},
+    'google_translate_element'
+  );
 }
-document.getElementById('langSelect')
-  .addEventListener('change', e => setLang(e.target.value));
+
+function setLang(lang){
+  var host = location.hostname;
+  var past = 'expires=Thu, 01 Jan 1970 00:00:00 GMT;';
+  if(lang === 'mr'){
+    document.cookie = 'googtrans=;path=/;' + past;
+    document.cookie = 'googtrans=;path=/;domain=' + host + ';' + past;
+  } else {
+    document.cookie = 'googtrans=/mr/' + lang + ';path=/';
+    document.cookie = 'googtrans=/mr/' + lang + ';path=/;domain=' + host;
+  }
+  location.reload();
+}
+
+(function(){
+  var sel = document.getElementById('langSelect');
+  var m = document.cookie.match(/googtrans=\/mr\/(\w+)/);
+  if(m) sel.value = m[1];
+  sel.addEventListener('change', function(e){ setLang(e.target.value); });
+})();
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
