@@ -106,10 +106,11 @@ document.addEventListener("DOMContentLoaded", () => {
   startSlider();
 
 });
-function googleTranslateElementInit() {
-  new google.translate.TranslateElement({
-    pageLanguage: 'mr',
-    includedLanguages: 'mr,en,hi',
-    autoDisplay: false
-  }, 'google_translate_element');
+function setLang(lang){
+  const combo = document.querySelector('.goog-te-combo');
+  if(!combo){ return setTimeout(()=>setLang(lang),300); }
+  combo.value = (lang === 'mr') ? '' : lang;
+  combo.dispatchEvent(new Event('change'));
 }
+document.getElementById('langSelect')
+  .addEventListener('change', e => setLang(e.target.value));
