@@ -1,4 +1,4 @@
-const menuButton = document.querySelector(".menu-toggle");
+  const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".main-nav");
 
 menuButton?.addEventListener("click", () => {
@@ -26,32 +26,83 @@ document.querySelectorAll(".main-nav a").forEach((link) => {
     menuButton?.setAttribute("aria-expanded", "false");
   });
 });
-(function(){
-  const slides = document.querySelectorAll(".hero-visual .slide");
-  const dotsBox = document.querySelector(".slider-dots");
-  if (slides.length < 2 || !dotsBox) return;
+/* HERO IMAGE AUTO SLIDER */
 
-  let index = 0, timer;
-  const dots = [...slides].map((_, i) => {
-    const b = document.createElement("button");
-    b.setAttribute("aria-label", "Slide " + (i + 1));
-    b.addEventListener("click", () => { show(i); restart(); });
-    dotsBox.appendChild(b);
-    return b;
+document.addEventListener("DOMContentLoaded", () => {
+
+  const slider = document.querySelector(".hero-visual");
+
+  if (!slider) return;
+
+  const slides = slider.querySelectorAll(".slide");
+  const dotsContainer = slider.querySelector(".slider-dots");
+
+  if (!slides.length || !dotsContainer) return;
+
+  let currentSlide = 0;
+  let slideInterval;
+
+  // Create dots
+  slides.forEach((slide, index) => {
+
+    const dot = document.createElement("button");
+
+    dot.setAttribute("aria-label", `Go to slide ${index + 1}`);
+
+    if (index === 0) {
+      dot.classList.add("active");
+    }
+
+    dot.addEventListener("click", () => {
+      showSlide(index);
+      startSlider();
+    });
+
+    dotsContainer.appendChild(dot);
+
   });
 
-  function show(i){
-    slides[index].classList.remove("active");
-    dots[index].classList.remove("active");
-    index = (i + slides.length) % slides.length;
-    slides[index].classList.add("active");
-    dots[index].classList.add("active");
-  }
-  function restart(){
-    clearInterval(timer);
-    timer = setInterval(() => show(index + 1), 5000);
+  const dots = dotsContainer.querySelectorAll("button");
+
+  // Change slide
+  function showSlide(index) {
+
+    slides[currentSlide].classList.remove("active");
+    dots[currentSlide].classList.remove("active");
+
+    currentSlide = index;
+
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+
   }
 
-  dots[0].classList.add("active");
-  restart();
-})();
+  // Next image
+  function nextSlide() {
+
+    const next = (currentSlide + 1) % slides.length;
+
+    showSlide(next);
+
+  }
+
+  // Auto play
+  function startSlider() {
+
+    clearInterval(slideInterval);
+
+    slideInterval = setInterval(nextSlide, 4000);
+
+  }
+
+  // Pause on hover
+  slider.addEventListener("mouseenter", () => {
+    clearInterval(slideInterval);
+  });
+
+  slider.addEventListener("mouseleave", startSlider);
+
+  // Start slider
+  startSlider();
+
+});
