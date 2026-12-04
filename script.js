@@ -94,7 +94,6 @@ function setLang(lang) {
   const btn = document.getElementById("galleryMore");
   const grid = document.querySelector(".gallery-grid");
   if (!btn || !grid) return;
-  if (!grid.querySelector(".extra")) { btn.parentElement.style.display = "none"; return; }
   btn.addEventListener("click", () => {
     const open = grid.classList.toggle("show-all");
     btn.textContent = open ? "कमी फोटो पहा ↑" : "अधिक फोटो पहा ↓";
