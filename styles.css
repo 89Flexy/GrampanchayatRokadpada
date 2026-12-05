@@ -96,17 +96,19 @@ body{top:0!important}
 .official-card strong{font-size:13px;line-height:1.3;color:var(--green)}
 .official-card small{font-size:11px;color:var(--muted);font-weight:700}
 #officials img {
-  width: 200px;
-  height: 200px;
+#officials img {
+  width: 140px;
+  height: 180px;
   max-width: 100%;
   object-fit: cover;
-  border-radius: 50%; /* square chahiye to ye line hata do */
+  object-position: top center;
+  border-radius: 6px;
 }
 
 @media (max-width: 600px) {
   #officials img {
-    width: 150px;
-    height: 150px;
+    width: 120px;
+    height: 154px;
   }
 }
 
